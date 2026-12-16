@@ -77,41 +77,7 @@ def checkDOM(str):
     return str
 
 
-def run_tests():
-    cases = [
-        # --- Output: "true" (correctly nested) ---
-        ("<div><b><p>hello world</p></b></div>", "true"),
-        ("<b></b>", "true"),
-        ("<div><p>test</p><b>bold</b></div>", "true"),
-        ("<em><i><b>text</b></i></em>", "true"),
-        ("hello world", "true"),
-        ("<div></div><p></p>", "true"),
+if __name__ == "__main__":
+    import unittest
 
-        # --- Output: tag name (one tag is wrong) ---
-        ("<div><i>hello</i>world</b>", "div"),
-        ("<div><div><b></b></div></p>", "div"),
-        ("<div>abc</div><p><em><i>test test test</b></em></p>", "i"),
-        ("<em></em><em></em><p></b>", "p"),
-        ("<b><i>text</i></p>", "b"),
-        ("<p><b>bold</b></i>", "p"),
-
-        # --- Output: "false" (more than one tag wrong) ---
-        ("</div><p></p><div>", "false"),
-        ("<div><p></b></i>", "false"),
-        ("<b></i><i></b>", "false"),
-        ("<div><b></i></p>", "false"),
-    ]
-
-    passed = 0
-    for i, (inp, expected) in enumerate(cases, 1):
-        result = checkDOM(inp)
-        ok = result == expected
-        if ok:
-            passed += 1
-        status = "✅" if ok else "❌"
-        print(f"{status} Test {i}: \"{inp}\"")
-        if not ok:
-            print(f"   Expected: \"{expected}\", Got: \"{result}\"")
-    print(f"\n{passed}/{len(cases)} passed")
-
-run_tests()   
+    unittest.main(module="test_main", verbosity=2)   
